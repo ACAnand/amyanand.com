@@ -447,3 +447,14 @@ details.talk>summary:focus-visible{outline:2px solid var(--k);outline-offset:4px
 details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 @media (prefers-reduced-motion:reduce){details.talk[open] .talk-b{animation:none}.talk-x::before,.talk-x::after{transition:none}}
 @media (max-width:900px){.talks{gap:0}details.talk+details.talk{border-top:0}}
+
+/* Writing: two distinct publications */
+.pub-l{margin-bottom:clamp(18px,2vw,28px);max-width:62ch}
+.pub-l b,.rewrite>p b{font-family:var(--mq);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.92em;color:var(--navy)}
+.pub-sub{margin-top:clamp(20px,2vw,32px)}
+.wr-banner{display:block;margin-top:clamp(48px,5vw,80px);padding-top:clamp(40px,4vw,64px);border-top:1px solid color-mix(in srgb,var(--navy) 22%,transparent)}
+.wr-banner img{display:block;width:100%;height:auto}
+.wr-banner+.rewrite{margin-top:clamp(24px,2.6vw,40px)}
+.wr-l .acts{margin-top:clamp(16px,1.6vw,24px)}
+.wr-l>p b{font-family:var(--mq);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.92em;color:var(--navy)}
+@media (max-width:900px){.rewrite{display:flex;flex-direction:column;gap:20px}.wr-l{display:contents}.wr-l .acts{order:3;margin-top:4px}.rewrite ul{width:100%}}
