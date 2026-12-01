@@ -151,7 +151,8 @@
     const data = { email: email.value.trim(), request: mode, beta_tester: beta ? 'Yes, open to early versions and feedback' : 'No', tools: list, comment: f.elements.comment.value.trim() || '(none)', _subject: `${beta ? 'Beta tester · ' : ''}${mode}: ${tools.join(', ') || 'any tool'}`, _template: 'table', _captcha: 'false' };
     btn.disabled = true; msg.textContent = 'Sending…';
     try {
-      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ac.signal }).finally(() => clearTimeout(to));
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       f.classList.add('done');
