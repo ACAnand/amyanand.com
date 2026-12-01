@@ -146,14 +146,16 @@
     email.removeAttribute('aria-invalid');
     const tools = [...f.querySelectorAll('input[name=tools]:checked')].map(i => i.value);
     const mode = f.querySelector('input[name=mode]:checked').value;
-    const data = { email: email.value.trim(), request: mode, tools: tools.length ? tools.join(', ') : 'Any', comment: f.elements.comment.value.trim() || '(none)', _subject: `${mode}: ${tools.join(', ') || 'any tool'}`, _template: 'table', _captcha: 'false' };
+    const beta = f.elements.beta && f.elements.beta.checked;
+    const list = tools.length ? tools.join(', ') : 'Any';
+    const data = { email: email.value.trim(), request: mode, beta_tester: beta ? 'Yes, open to early versions and feedback' : 'No', tools: list, comment: f.elements.comment.value.trim() || '(none)', _subject: `${beta ? 'Beta tester · ' : ''}${mode}: ${tools.join(', ') || 'any tool'}`, _template: 'table', _captcha: 'false' };
     btn.disabled = true; msg.textContent = 'Sending…';
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       f.classList.add('done');
-      msg.textContent = mode === 'Join the waitlist' ? 'Thank you. You’re on the list, and I’ll be in touch when there’s something to try.' : 'Thank you. I’ll send updates on the tools you picked.';
+      msg.textContent = (mode === 'Join the waitlist' ? 'Thank you. You’re on the list, and I’ll be in touch when there’s something to try.' : 'Thank you. I’ll send updates on the tools you picked.') + (beta ? ' I may also reach out about testing early versions.' : '');
     } catch (err) {
       msg.classList.add('err');
       msg.innerHTML = 'That didn’t go through. Please try again, or <a href="mailto:amycheree@gmail.com?subject=Waitlist">email me</a>.';
