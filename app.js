@@ -118,7 +118,8 @@
     $$('.cap', svg).forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { delay: START + 6 * GAP + DUR - 500 + i * 30, duration: 500, fill: 'backwards' }));
     const end = START + 6 * GAP + DUR;
     const q = document.querySelector('.motto blockquote'), sg = document.querySelector('.motto .sig');
-    if (q) q.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: end - 300, duration: 1100, easing: E, fill: 'backwards' });
+    const pic = document.querySelector('.hero-img');
+    [q, pic].forEach(el => el && el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: end - 300, duration: 1100, easing: E, fill: 'backwards' }));
     if (sg) sg.animate([{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { delay: end + 500, duration: 1100, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'backwards' });
     requestAnimationFrame(() => root.classList.remove('pre'));
   }

@@ -375,7 +375,7 @@ a.row:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3p
 .l-words .w{opacity:0;transform-box:view-box;font-family:var(--mq);font-weight:500;font-size:24px;letter-spacing:.2em;text-anchor:middle;dominant-baseline:middle;fill:#fffaf0;stroke:var(--wc,rgba(16,14,34,.6));stroke-width:5.5px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 @media (max-width:760px){.l-words .w{font-size:30px}}
 .w[data-i="0"]{--wc:#3d1a44}.w[data-i="1"]{--wc:#7a1243}.w[data-i="2"]{--wc:#8a3511}.w[data-i="3"]{--wc:#0c4a4d}.w[data-i="4"]{--wc:#4a4812}.w[data-i="5"]{--wc:#131d45}.w[data-i="6"]{--wc:#182e80}
-.pre .motto blockquote,.pre .motto .sig{opacity:0}
+.pre .motto blockquote,.pre .motto .sig,.pre .hero-img{opacity:0}
 /* stagger where each silk starts so the left edges don't line up */
 #work{--sx:0px}#talks{--sx:18px}#ai-literacy{--sx:-8px}#writing{--sx:26px}#products{--sx:6px}#recognition{--sx:34px}#community{--sx:-4px}
 .ch-sw{margin-left:var(--sx);padding-left:calc(clamp(34px,4.4vw,72px) + 22px)}
