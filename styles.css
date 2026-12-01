@@ -468,3 +468,49 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 .wl-beta-h{margin:0 0 0 28px;font-size:12px;line-height:1.4;opacity:.75}
 .wl.done .wl-beta{display:none}
 @media (min-width:1101px){.wl-tools{grid-row:2/3}.wl-beta{grid-column:2;grid-row:3/6;align-self:start;margin-top:4px}}
+
+/* Write to Amy: the closing chapter */
+.contact{display:block;background:var(--paper);padding:clamp(56px,6vw,96px) var(--m) 28px}
+.cx-band{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,.8vw,14px);aspect-ratio:1800/473;max-width:1320px;margin:0 auto;padding:0 32% 0 clamp(120px,15%,220px);background:url(img/swatch-contact.webp) center/100% 100% no-repeat;color:var(--ivory-t);text-shadow:0 1px 2px rgba(6,24,34,.6),0 0 16px rgba(6,24,34,.38)}
+.cx-t{font-family:var(--mq);font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(24px,.8rem + 2.2vw,50px);line-height:1.05;margin:0;color:inherit}
+.cx-d{font-family:var(--news);font-size:clamp(16px,.75rem + .75vw,26px);line-height:1.3;margin:0;max-width:26ch;color:inherit}
+.cx-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);align-items:start;max-width:1320px;margin:clamp(28px,3.4vw,56px) auto 0;padding:0 clamp(0px,2vw,32px)}
+.cx-list{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--navy) 22%,transparent)}
+.cx-list li{border-bottom:1px solid color-mix(in srgb,var(--navy) 22%,transparent)}
+.cx-list a{display:grid;grid-template-columns:clamp(44px,4vw,60px) 1fr 28px;align-items:center;padding:clamp(18px,1.9vw,28px) 4px;color:var(--navy);text-decoration:none}
+.cx-n{font-family:var(--mq);font-weight:500;letter-spacing:.2em;font-size:clamp(14px,.6rem + .4vw,18px);opacity:.8}
+.cx-l{font-family:var(--mq);font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(17px,.6rem + .9vw,26px);line-height:1.1;transition:transform .45s var(--ease),color .25s}
+.cx-a svg{display:block;width:24px;height:12px;fill:none;stroke:var(--ka);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+.cx-list a:hover .cx-l,.cx-list a:focus-visible .cx-l{transform:translateX(8px);color:var(--ka)}
+.cx-list a:hover .cx-a svg,.cx-list a:focus-visible .cx-a svg{transform:translateX(4px)}
+.cx-list a:focus-visible{outline:2px solid var(--ka);outline-offset:2px}
+.contact .contact-img{margin:0}
+.contact .personal-bio{max-width:1320px;margin:clamp(36px,4vw,64px) auto 0;padding-left:clamp(0px,2vw,32px)}
+.contact .foot{max-width:1320px;margin:0 auto;padding-left:clamp(0px,2vw,32px);padding-right:clamp(0px,2vw,32px)}
+@media (max-width:900px){
+  .cx-grid{grid-template-columns:1fr;gap:28px;padding:0}
+  .contact .personal-bio,.contact .foot{padding-left:0;padding-right:0}
+}
+@media (max-width:760px){
+  .cx-band{aspect-ratio:1000/488;background-image:url(img/swatch-m-contact.webp);padding:0 14% 0 25%;margin:0 -6px}
+  .cx-t{font-size:clamp(19px,5.4vw,28px);letter-spacing:.16em}
+  .cx-d{font-size:clamp(14px,4vw,18px);max-width:24ch}
+  .cx-list a{grid-template-columns:44px 1fr 26px;padding:15px 2px}
+  .cx-l{font-size:clamp(15px,4.4vw,19px)}
+}
+@media (prefers-reduced-motion:reduce){.cx-l,.cx-a svg{transition:none}}
+/* text frame sits on the silk itself and scales with it */
+.cx-band{padding:0}
+.cx-in{position:absolute;z-index:1;left:14.8%;right:19%;top:0;bottom:12%;display:flex;flex-direction:column;justify-content:center;gap:.32em;container-type:inline-size}
+.cx-t{font-size:6.5cqw;letter-spacing:.22em;white-space:nowrap}
+.cx-d{font-size:3.3cqw;max-width:none;line-height:1.25;white-space:nowrap}
+.cx-band::before{content:"";position:absolute;z-index:0;left:9%;right:22%;top:22%;bottom:27%;background:radial-gradient(ellipse 60% 64% at 42% 50%,rgba(24,86,112,.72) 0%,rgba(24,86,112,.5) 50%,rgba(24,86,112,0) 100%);filter:blur(12px);pointer-events:none}
+@media (max-width:760px){
+  .cx-band{aspect-ratio:1000/520;padding:0}
+  .cx-in{left:19%;right:21%;bottom:12%;gap:.3em}
+  .cx-t{font-size:9.6cqw;letter-spacing:.15em}
+  .cx-d{font-size:6.3cqw;line-height:1.22;white-space:normal}
+  .cx-band::before{left:15%;right:20%;top:20%;bottom:26%}
+}
+.cx-in>.cx-t,.cx-in>.cx-d{margin:0}
+.cx-band{container-type:inline-size}.cx-in{gap:1.5cqw}@media (max-width:760px){.cx-in{gap:1.8cqw}}

@@ -63,16 +63,9 @@
   
   new IntersectionObserver(([e]) => document.body.classList.toggle('scrolled', !e.isIntersecting)).observe($('#h1'));
 
-  const mail = $('#mail');
-  const BODY = { 'Speaking': 'Hi Amy,\n\nEvent:\nDate:\nAudience:\n', 'Writing': 'Hi Amy,\n\nI read your piece on:\n', 'Press': 'Hi Amy,\n\nOutlet:\nDeadline:\nThe question:\n', 'Agent stack': 'Hi Amy,\n\nThe assistants I use now:\nWhat I want them to handle:\nWhere my context lives:\n', 'A question': 'Hi Amy,\n\n' };
-  $$('input[name="about"]').forEach(i => i.addEventListener('change', () => {
-    const v = i.value;
-    mail.href = `mailto:amycheree@gmail.com?subject=${encodeURIComponent(v)}&body=${encodeURIComponent(BODY[v])}`;
-    mail.textContent = v === 'A question' ? 'Email a question' : `Email about ${v.toLowerCase()}`;
-  }));
+  // Write to Amy: each topic is a plain mailto link. The agent stack button elsewhere lands on its row.
   $$('[data-about]').forEach(a => a.addEventListener('click', () => {
-    const r = $(`input[name="about"][value="${a.dataset.about}"]`);
-    if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
+    const t = $('#cx-agent'); if (t) setTimeout(() => t.focus({ preventScroll: true }), 450);
   }));
 })();
 
