@@ -429,3 +429,21 @@ a.row:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3p
 .speak .talk-t{margin:0 0 14px}
 .speak .opening{margin-bottom:18px;max-width:52ch}
 .speak-2{max-width:62ch;font-size:clamp(16px,.9rem + .25vw,19px);line-height:1.6}
+
+/* Talks: collapsible talk and workshop cards */
+.talks{align-items:start}
+details.talk{display:block;border-top:1px solid color-mix(in srgb,var(--navy) 22%,transparent);border-bottom:1px solid color-mix(in srgb,var(--navy) 22%,transparent)}
+details.talk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 28px;column-gap:16px;row-gap:8px;padding:20px 0;align-items:start}
+details.talk>summary::-webkit-details-marker{display:none}
+details.talk>summary>*{grid-column:1}
+details.talk>summary .talk-x{grid-column:2;grid-row:1 / span 3;align-self:center;position:relative;width:28px;height:28px;border:1px solid color-mix(in srgb,var(--navy) 35%,transparent);border-radius:50%}
+.talk-x::before,.talk-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--k);transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.talk-x::after{transform:translate(-50%,-50%) rotate(90deg)}
+details.talk[open] .talk-x::after{transform:translate(-50%,-50%) rotate(0deg)}
+details.talk>summary:hover .talk-t{color:var(--k)}
+details.talk>summary:focus-visible{outline:2px solid var(--k);outline-offset:4px}
+.talk-b{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:0 0 24px}
+.talk-b>p{max-width:52ch}
+details.talk[open] .talk-b{animation:open .5s var(--ease) both}
+@media (prefers-reduced-motion:reduce){details.talk[open] .talk-b{animation:none}.talk-x::before,.talk-x::after{transition:none}}
+@media (max-width:900px){.talks{gap:0}details.talk+details.talk{border-top:0}}
