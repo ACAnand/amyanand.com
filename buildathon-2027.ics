@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//amyanand.com//EN
+BEGIN:VEVENT
+UID:build-your-best-year-2027@amyanand.com
+DTSTAMP:20261130T120000Z
+DTSTART:20270109T150000Z
+DTEND:20270109T180000Z
+SUMMARY:Build Your Best Year: Virtual Lovable Buildathon with Amy Anand
+DESCRIPTION:Free\, online. Register: https://luma.com/07atql8r
+URL:https://luma.com/07atql8r
+LOCATION:Online
+END:VEVENT
+END:VCALENDAR
