@@ -1,3 +1,12 @@
+// Email shield: the address is assembled in the browser, so it never appears as plain text in the page
+const amyMail = (subject, body) => {
+  const a = ['ycheree', 'am'].reverse().join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+  let q = 'subject=' + encodeURIComponent(subject || 'AmyAnand.com Inquiry | A question');
+  if (body) q += '&body=' + encodeURIComponent(body);
+  return 'mai' + 'lto:' + a + '?' + q;
+};
+document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset.m, a.dataset.b); });
+
 (() => {
   const BIO = "Amy Benner Anand is a Senior Agentic Solutions Global Black Belt at Microsoft, guiding leaders at some of the world's largest retailers as they make AI transformation real. Her focus extends beyond the decision makers and the shiny demos to the people who actually have to incorporate AI into their everyday work. She writes The Work Rewrite, a LinkedIn series exploring the shift from asking AI to delegating work at scale and the role human judgment plays along the way. amyanand.com";
   const $ = (s, r = document) => r.querySelector(s);
@@ -63,7 +72,7 @@
   
   new IntersectionObserver(([e]) => document.body.classList.toggle('scrolled', !e.isIntersecting)).observe($('#h1'));
 
-  // Write to Amy: each topic is a plain mailto link. The agent stack button elsewhere lands on its row.
+  // Write to Amy: each topic is a mailto link built by amyMail. The agent stack button elsewhere lands on its row.
   $$('[data-about]').forEach(a => a.addEventListener('click', () => {
     const t = $('#cx-agent'); if (t) setTimeout(() => t.focus({ preventScroll: true }), 450);
   }));
@@ -127,7 +136,7 @@
   const f = document.getElementById('wl');
   if (!f) return;
   const msg = f.querySelector('#wl-msg'), btn = f.querySelector('.wl-b'), email = f.elements.email;
-  const ENDPOINT = 'https://formsubmit.co/ajax/amycheree@gmail.com';
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + amyMail('').slice(7).split('?')[0];
   f.addEventListener('submit', async e => {
     e.preventDefault();
     msg.classList.remove('err');
@@ -152,7 +161,7 @@
       msg.textContent = (mode === 'Join the waitlist' ? 'Thank you. You’re on the list, and I’ll be in touch when there’s something to try.' : 'Thank you. I’ll send updates on the tools you picked.') + (beta ? ' I may also reach out about testing early versions.' : '');
     } catch (err) {
       msg.classList.add('err');
-      msg.innerHTML = 'That didn’t go through. Please try again, or <a href="mailto:amycheree@gmail.com?subject=Waitlist">email me</a>.';
+      msg.innerHTML = 'That didn’t go through. Please try again, or <a href="' + amyMail('AmyAnand.com Inquiry | Waitlist') + '">email me</a>.';
       btn.disabled = false;
     }
   });
