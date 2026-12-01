@@ -423,3 +423,9 @@ a.row:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3p
 .bar-nav a.bar-social[href*="linkedin"]{color:var(--k1)}
 .bar-nav a.bar-social[href*="substack"]{color:var(--k3)}
 .bar-nav a.bar-social:hover,.bar-nav a.bar-social:focus-visible{color:var(--k5)}
+
+/* Talks: speaking intro */
+.speak{margin-bottom:clamp(36px,4vw,64px);padding-bottom:clamp(28px,3vw,44px);border-bottom:1px solid color-mix(in srgb,var(--navy) 22%,transparent)}
+.speak .talk-t{margin:0 0 14px}
+.speak .opening{margin-bottom:18px;max-width:52ch}
+.speak-2{max-width:62ch;font-size:clamp(16px,.9rem + .25vw,19px);line-height:1.6}
