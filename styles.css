@@ -617,3 +617,13 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 @media (max-width:1100px){.crew-home{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.crew-home{grid-template-columns:1fr 1fr}.crew-work .mate{grid-template-columns:110px 1fr}}
 @media (max-width:420px){.crew-work .mate{grid-template-columns:1fr}.crew-work .mate>.m-img{grid-row:auto;width:140px;margin-bottom:12px}}
+
+/* Community, five cards */
+.community{grid-template-columns:repeat(6,1fr)}
+.community>li{grid-column:span 2}
+.community>li:nth-child(n+4){grid-column:span 3}
+.c-mono{font-size:13px;letter-spacing:.18em;font-weight:600;color:var(--k);border:1.5px solid currentColor;padding:8px 10px;line-height:1}
+.c-x a,.c-card .c-x a{text-decoration:underline;text-underline-offset:2px}
+@media (max-width:900px){.community{grid-template-columns:1fr 1fr}.community>li,.community>li:nth-child(n+4){grid-column:auto}.community>li:last-child{grid-column:1/-1}}
+@media (max-width:480px){.community{grid-template-columns:1fr}.community>li:last-child{grid-column:auto}}
+.book-t{font-size:clamp(28px,2.5vw,36px);line-height:1.08}
