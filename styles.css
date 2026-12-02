@@ -627,3 +627,20 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 @media (max-width:900px){.community{grid-template-columns:1fr 1fr}.community>li,.community>li:nth-child(n+4){grid-column:auto}.community>li:last-child{grid-column:1/-1}}
 @media (max-width:480px){.community{grid-template-columns:1fr}.community>li:last-child{grid-column:auto}}
 .book-t{font-size:clamp(28px,2.5vw,36px);line-height:1.08}
+
+/* Desktop sizing pass, December 2026. Desktop only (1101px and up); mobile and hero untouched. */
+@media (min-width:1101px){
+  .index{max-width:1200px;padding-top:clamp(24px,2.6vw,44px)}
+  .explore{font-size:clamp(30px,1rem + 1.5vw,42px);padding-bottom:clamp(10px,1vw,18px)}
+  .ch-btn{grid-template-columns:clamp(140px,11vw,160px) minmax(0,1fr) 24px;padding-top:2px;padding-bottom:2px}
+  .ch-v{height:max(72px,min(clamp(80px,6.6vw,106px),calc((100vh - 190px) / 8)))}
+  .ch-sw{min-height:max(68px,min(clamp(76px,6vw,98px),calc((100vh - 200px) / 8)));padding-top:clamp(10px,.9vw,16px);padding-bottom:clamp(10px,.9vw,16px);padding-right:19%}
+  .ch-sw .ch-d{max-width:32ch}
+  .ch-sw .ch-n,.ch-sw .ch-t{font-size:clamp(17px,.55rem + .7vw,22px)}
+  .ch-sw .ch-d{font-size:clamp(14.5px,.65rem + .3vw,15.5px)}
+  .ch-in{max-width:1200px;padding-left:clamp(32px,3vw,56px)}
+  .ch-in .opening{max-width:44ch}
+  .cx-band{max-width:1200px}
+  .contact .personal-bio{max-width:68ch}
+  .contact .foot{max-width:1200px}
+}
