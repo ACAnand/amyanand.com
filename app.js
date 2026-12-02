@@ -8,7 +8,7 @@ const amyMail = (subject, body) => {
 document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset.m, a.dataset.b); });
 
 (() => {
-  const BIO = "Amy Benner Anand is a Senior Agentic Solutions Global Black Belt at Microsoft, guiding leaders at some of the world's largest retailers as they make AI transformation real. Her focus extends beyond the decision makers and the shiny demos to the people who actually have to incorporate AI into their everyday work. She writes The Work Rewrite, a LinkedIn series exploring the shift from asking AI to delegating work at scale and the role human judgment plays along the way. amyanand.com";
+  const BIO = "Amy Benner Anand is a Senior Agentic Solutions Global Black Belt at Microsoft, guiding leaders at some of the world's largest retailers as they make AI transformation real. Her focus extends beyond the decision makers and the shiny demos to the people who actually have to incorporate AI into their everyday work. She writes The Work ReWrite, a LinkedIn series exploring the shift from asking AI to delegating work at scale and the role human judgment plays along the way. amyanand.com";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +35,7 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
     $('.ch-p', ch).addEventListener('beforematch', () => openOnly(ch, false));
   });
   function fromHash() {
-    const ALIAS = { '#education': '#ai-literacy', '#crew': '#community' };
+    const ALIAS = { '#education': '#ai-literacy', '#crew': '#how-i-work', '#how': '#how-i-work', '#agents': '#how-i-work' };
     const h = ALIAS[location.hash] || location.hash;
     const ch = chapters.find(c => '#' + c.id === h);
     if (ch) openOnly(ch, true);
@@ -78,7 +78,7 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
   }));
 })();
 
-// Woven hero: the ink Eye draws itself, then seven named silk pieces spiral in and settle onto the rim
+// Woven hero: the ink Eye draws itself, then eight named silk pieces spiral in and settle onto the rim
 (() => {
   const root = document.documentElement;
   const svg = document.getElementById('eye');
@@ -86,8 +86,8 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const E = 'cubic-bezier(.22,.7,.18,1)';
   const draw = (el, delay, duration, easing = E) => el.animate([{ strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0 }], { delay, duration, easing, fill: 'backwards' });
-  // seven silk pieces, each carrying its chapter name, drift in on a slow spiral and ease into the rim
-  const HUB = [400, 330], ORDER = [6, 1, 2, 3, 0, 4, 5]; // WORK, TALKS, AI LITERACY, WRITING, PRODUCTS, RECOGNITION, COMMUNITY
+  // eight silk pieces, each carrying its chapter name, drift in on a slow spiral and ease into the rim
+  const HUB = [400, 330], ORDER = [6, 1, 2, 3, 0, 4, 7, 5]; // WORK, TALKS, AI LITERACY, WRITING, PRODUCTS, RECOGNITION, HOW I WORK, COMMUNITY
   const BOX = [80, 70, 820, 650], N = 26, DUR = 3800, GAP = 320, START = 500;
   const prog = t => t < .22 ? .06 * (t / .22) : .06 + .94 * (1 - Math.pow(1 - (t - .22) / .78, 2.6));
   function path(cx, cy, k) {
@@ -117,12 +117,11 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
       const w = svg.querySelector(`.w[data-i="${i}"]`);
       if (w) w.animate(kw, { delay, duration: DUR, easing: 'linear', fill: 'backwards' });
     });
-    $$('.cap', svg).forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { delay: START + 6 * GAP + DUR - 500 + i * 30, duration: 500, fill: 'backwards' }));
-    const end = START + 6 * GAP + DUR;
+    $$('.cap', svg).forEach((c, i) => c.animate([{ opacity: 0 }, { opacity: 1 }], { delay: START + (ORDER.length - 1) * GAP + DUR - 500 + i * 30, duration: 500, fill: 'backwards' }));
+    const end = START + (ORDER.length - 1) * GAP + DUR;
     const q = document.querySelector('.motto blockquote'), sg = document.querySelector('.motto .sig');
-    const pic = document.querySelector('.hero-img');
-    [q, pic].forEach(el => el && el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { delay: end - 300, duration: 1100, easing: E, fill: 'backwards' }));
-    if (sg) sg.animate([{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { delay: end + 500, duration: 1100, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'backwards' });
+    // portrait and quote show from the start; only the signature writes itself in, early
+    if (sg) sg.animate([{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], { delay: 900, duration: 1100, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'backwards' });
     requestAnimationFrame(() => root.classList.remove('pre'));
   }
   let started = false;
