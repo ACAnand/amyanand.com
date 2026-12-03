@@ -644,3 +644,62 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
   .contact .personal-bio{max-width:68ch}
   .contact .foot{max-width:1200px}
 }
+
+/* Silk layer for the hero wheel */
+.hero-art{position:relative}
+.silk-ov{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;overflow:visible}
+.silk-ov .frag{position:absolute;left:0;top:0;width:0;height:0;backface-visibility:hidden}
+.silk-ov .frag img{position:absolute;left:0;top:0;display:block;max-width:none;transform-origin:0 0}
+.silk-ov .silk-top{position:absolute;left:0;top:0;overflow:visible}
+.pre .silk-ov .frag{opacity:0}
+
+/* Pull-up threads: hero pinned, threads panel rises over it */
+.pullup .hero{position:sticky;top:var(--hero-top,0px);z-index:0;padding-bottom:46px}
+.pullup .index{position:relative;z-index:2;background:var(--paper,#f6f6f3);border-radius:22px 22px 0 0;box-shadow:0 -1px 0 color-mix(in srgb,var(--navy) 12%,transparent),0 -14px 38px rgba(20,26,56,.09)}
+.pullup .contact,.pullup footer,.pullup .pano{position:relative;z-index:2}
+.pullup .contact{background:var(--paper,#f6f6f3)}
+.pull-tab{display:none}
+.pullup .pull-tab{display:flex;position:absolute;left:50%;top:0;transform:translate(-50%,-100%);align-items:center;justify-content:center;height:40px;padding:0 30px;background:var(--paper,#f6f6f3);border-radius:14px 14px 0 0;box-shadow:0 -8px 18px rgba(20,26,56,.07);color:var(--navy);text-decoration:none;font-family:var(--mq);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;z-index:3}
+.pullup .pull-tab span{position:relative;top:1px}
+.pullup .pull-tab:hover{color:var(--k8,#1d6b45)}
+.pullup .pull-tab:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.pullup .pull-tab.is-peek{position:fixed;top:auto;bottom:0;transform:translateX(-50%)}
+.pullup .index{max-width:none}
+.pullup .index>*{max-width:1500px;margin-left:auto;margin-right:auto}
+@media (min-width:1101px){.pullup .index>*{max-width:1200px}}
+@media (max-width:760px){.pullup .pull-tab{height:36px;padding:0 22px;font-size:11.5px;letter-spacing:.2em}.pullup .index{border-radius:18px 18px 0 0}}
+.silk-ov{transform:scale(0)}
+
+/* Sky behind the wheel, December 2026: its own layer, under the drawing and the silk */
+.hero-sky{position:absolute;z-index:0;pointer-events:none;top:calc(-1 * var(--art-dy, 0px));bottom:9%;left:calc(-1 * var(--m) - max(0px, (100vw - 1500px) / 2));right:0;background:url(img/sky.webp) 50% 40%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 78%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 78%,transparent 100%);mask-composite:intersect}
+@media (min-width:901px){.hero-text,.hero-sign{margin-left:clamp(72px,6.4vw,84px);margin-right:calc(-1 * min(clamp(72px,6.4vw,84px), max(0px, (100vw - 1500px) / 2)))}}
+.hero-art>.eye{position:relative;z-index:1}
+.hero-art>.silk-ov{z-index:2}
+.pre .hero-sky{opacity:0}
+@media (max-width:900px){
+  .hero-sky{left:calc(-1 * var(--m));right:calc(-1 * var(--m));top:-3%;bottom:8%;background-image:url(img/sky-m.webp);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 66%,transparent 100%)}
+}
+@media (min-width:901px) and (max-width:1199px){.hero-text,.hero-sign{margin-left:52px}}
+
+/* Portrait resting on the divider; the divider is a silk thread unwound from the wheel (December 2026) */
+.hero{position:relative}
+.hero-sign{align-items:end;padding-bottom:0;border-bottom-color:transparent}
+.hero-img{align-self:end;width:clamp(150px,13vw,210px)}
+.hero-img img{display:block}
+.motto{align-self:end;margin-bottom:clamp(22px,2.6vw,40px)}
+@media (max-width:900px){.hero-img{width:clamp(120px,34vw,160px)}.motto{margin-bottom:22px}}
+.thread{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.no-thread .hero-sign{border-bottom-color:color-mix(in srgb,var(--navy) 30%,transparent)}
+
+/* quote and portrait wait for the thread to reach them */
+.thr-wait .motto blockquote,.thr-wait .motto .sig,.thr-wait .hero-img{opacity:0}
+/* sky reaches across to where the text column starts (desktop) */
+@media (min-width:901px){.hero-sky{right:calc(-1 * (clamp(20px,3vw,56px) + clamp(72px,6.4vw,84px)));
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 86%,transparent 100%)}}
+@media (min-width:901px) and (max-width:1199px){.hero-sky{right:calc(-1 * (clamp(20px,3vw,56px) + 52px))}}
+/* mobile: quote and portrait sit under the intro, above the wheel, so they show on the first screen */
+@media (max-width:900px){.hero{grid-template-areas:"text" "sign" "art"}.hero-sign{margin-top:6px}.hero-art{margin-top:22px}}
+@media (max-width:900px){.hero-sky{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 66%,transparent 100%)}}
