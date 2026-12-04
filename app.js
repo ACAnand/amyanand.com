@@ -22,6 +22,7 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
     if (sw) sw.setAttribute('aria-current', String(open));
   }
   function openOnly(ch, scroll) {
+    if (ch.querySelector('.ch-btn').getAttribute('aria-expanded') !== 'true') document.dispatchEvent(new CustomEvent('amy:thread', { detail: { thread: ch.id } }));
     chapters.forEach(c => setOpen(c, c === ch));
     if (scroll) requestAnimationFrame(() => ch.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
     try { history.replaceState(null, '', '#' + ch.id); } catch {}
@@ -197,6 +198,7 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       f.classList.add('done');
+      document.dispatchEvent(new CustomEvent('amy:waitlist', { detail: { mode } }));
       msg.textContent = (mode === 'Join the waitlist' ? 'Thank you. You’re on the list, and I’ll be in touch when there’s something to try.' : 'Thank you. I’ll send updates on the tools you picked.') + (beta ? ' I may also reach out about testing early versions.' : '');
     } catch (err) {
       msg.classList.add('err');
