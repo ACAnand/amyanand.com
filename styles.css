@@ -700,8 +700,6 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 @media (min-width:901px){.hero-sky{right:calc(-1 * (clamp(20px,3vw,56px) + clamp(72px,6.4vw,84px)));
   -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 14vw),transparent 100%),linear-gradient(to right,#000 0,#000 86%,transparent 100%)}}
 @media (min-width:901px) and (max-width:1199px){.hero-sky{right:calc(-1 * (clamp(20px,3vw,56px) + 52px))}}
-/* mobile: quote and portrait sit under the intro, above the wheel, so they show on the first screen */
-@media (max-width:900px){.hero{grid-template-areas:"text" "sign" "art"}.hero-sign{margin-top:6px}.hero-art{margin-top:22px}}
 @media (max-width:900px){.hero-sky{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 66%,transparent 100%)}}
 /* lead-in line ties the ribbon to the topic list (December 2026) */
 .cx-lead{max-width:1320px;margin:clamp(18px,2vw,30px) auto 0;padding:0 clamp(0px,2vw,32px);font-family:var(--news);font-style:italic;font-size:clamp(20px,.9rem + .7vw,26px);line-height:1.3;color:var(--navy)}
