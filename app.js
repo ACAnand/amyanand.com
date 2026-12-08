@@ -49,17 +49,6 @@ document.querySelectorAll('a[data-m]').forEach(a => { a.href = amyMail(a.dataset
   });
   fromHash();
 
-  // hover peek on closed chapters
-  const peek = $('#peek');
-  if (matchMedia('(hover: hover) and (min-width: 901px)').matches && !reduce) {
-    chapters.forEach(ch => {
-      const btn = $('.ch-btn', ch);
-      btn.addEventListener('pointerenter', () => { if (btn.getAttribute('aria-expanded') === 'true' || !ch.dataset.peek) return; peek.src = ch.dataset.peek; peek.classList.add('on'); });
-      btn.addEventListener('pointermove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
-      btn.addEventListener('pointerleave', () => peek.classList.remove('on'));
-      btn.addEventListener('click', () => peek.classList.remove('on'));
-    });
-  }
 
   async function copyText(t) {
     try { await navigator.clipboard.writeText(t); return true; }

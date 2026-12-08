@@ -147,9 +147,6 @@ a.row:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3p
 .pano img{width:100%;height:auto}
 .pano figcaption{font-size:13px;padding:12px var(--m);opacity:.8}
 
-/* hover peek */
-.peek{position:fixed;left:0;top:0;width:200px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;z-index:15;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .35s var(--ease)}
-.peek.on{opacity:1}
 
 /* contact */
 .contact{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(60px,7vw,110px) var(--m) 28px}
@@ -181,7 +178,7 @@ a.row:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3p
   .next{grid-template-columns:1fr}
   .past .row{grid-template-columns:1fr;gap:2px}
   .tiles{grid-template-columns:1fr 1fr;row-gap:28px}
-  .peek{display:none}
+
 }
 @media (max-width:560px){
   .bar-nav{gap:16px}.bar-nav a[href="#index"]{display:none}
@@ -576,6 +573,7 @@ details.talk[open] .talk-b{animation:open .5s var(--ease) both}
 /* Products: status */
 .t-st{align-self:flex-start;font-family:var(--mq);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;line-height:1;padding:5px 8px;border:1px solid color-mix(in srgb,var(--navy) 35%,transparent);color:var(--navy);margin-top:4px}
 .t-st.live{background:var(--k8);border-color:transparent;color:#fff}
+.t-st.early{background:#8a6a22;border-color:transparent;color:#fff}
 .tiles .wl-note a{display:inline;color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 /* Recognition: three Fast Company articles */
