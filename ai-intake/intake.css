@@ -149,3 +149,5 @@ ul.plain li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;hei
 .tabs2 button{min-height:52px;border-radius:10px;border:1.5px solid var(--hair);background:var(--card);cursor:pointer;font-size:16px;padding:8px}
 .tabs2 button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hk{margin-top:26px;padding-top:14px;border-top:1px solid rgba(22,33,61,.14)}.hk a{color:var(--ink,#16213d);text-underline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}

@@ -4,7 +4,7 @@
    "Send Amy my answers" and CONFIG.endpoint is set. */
 (() => {
   const CONFIG = {
-    endpoint: '',                       // private server-side inbox, POST JSON. Empty = preview mode.
+    endpoint: document.querySelector('meta[name="intake-endpoint"]')?.content || '',  // submit Worker URL. Empty = preview mode.
     exampleInbox: 'hello@amyanand.com'  // business inbox for optional redacted examples.
   };
   const PREVIEW = !CONFIG.endpoint;
@@ -51,7 +51,7 @@
   };
 
   const newBranch = () => ({ a0: [], a0Other: '', a1: [], a1Other: '', det: '', step: 0, status: '' });
-  const S = { types: [], typeOther: '', active: '', help: [], helpOther: '', tools: [], toolsOther: '', dump: '', name: '', email: '', ref: '', sending: false, error: '', sendOpen: false };
+  const S = { clientId: '', types: [], typeOther: '', active: '', help: [], helpOther: '', tools: [], toolsOther: '', dump: '', name: '', email: '', ref: '', sending: false, error: '', sendOpen: false };
   S.br = {}; ORDER.forEach(k => { S.br[k] = newBranch(); });
 
   const $ = s => document.querySelector(s);
@@ -243,11 +243,12 @@
       <div class="field"><label class="lab" for="email">Work email</label>
       <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="200" data-text="email" data-src="" value="${esc(S.email)}" aria-describedby="emailHelp" required>
       <p class="help" id="emailHelp">Used only to reply to you.</p></div>
+      <div class="hp" aria-hidden="true"><label for="hpWebsite">Website</label><input type="text" id="hpWebsite" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label class="lab" for="name">Your name <span class="opt">(optional)</span></label>
       <input type="text" id="name" autocomplete="name" maxlength="120" data-text="name" data-src="" value="${esc(S.name)}"></div>
       <div class="priv">
         <p><b>Who sees this:</b> only Amy, in a private inbox that needs her sign-in. Your answers are not used for analytics or shared with anyone else.</p>
-        <p><b>How long:</b> kept for up to 12 months after your last conversation, then deleted. Ask Amy to delete them sooner at any time.</p>
+        <p><b>How long:</b> kept for 90 days from when you send them, then deleted automatically. Amy can delete them sooner, and will if you ask.</p>
       </div>
       ${S.error ? `<div class="alert err" role="alert" tabindex="-1"><b>That didn’t send.</b> Your answers are still here. ${esc(S.error)}<div class="row" style="margin-top:8px"><button type="button" class="edit" data-go="copyall">Copy my answers</button></div></div>` : ''}
       <div class="nav" style="margin-top:20px"><button type="button" class="ghost" data-go="close">Not now</button><button type="button" class="btn wide" data-go="send"${S.sending ? ' aria-disabled="true"' : ''}>${S.sending ? 'Sending…' : S.error ? 'Try again' : 'Send to Amy'}</button></div>
@@ -282,9 +283,12 @@
   async function send() {
     if (S.sending) return;
     if (!emailOk()) { need('Add a work email so Amy can reply.'); $('#email')?.focus(); return; }
+    const hp = $('#hpWebsite')?.value || '';
     S.sending = true; S.error = ''; rerenderKeep();
+    // One id per set of answers, so a retry after a dropped connection never creates a duplicate.
+    if (!S.clientId) S.clientId = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
     const payload = {
-      v: 3,
+      v: 3, clientId: S.clientId, website: hp,
       businesses: sel().map(k => ({ type: k, label: label(k), questionSet: BRANCHES[k].researched ? k : 'general', skipped: !answered(k), ...(answered(k) ? { q1: S.br[k].a0, q1Other: S.br[k].a0Other, q2: S.br[k].a1, q2Other: S.br[k].a1Other, detail: S.br[k].det } : {}) })),
       help: S.help, helpOther: S.helpOther, tools: S.tools, toolsOther: S.toolsOther,
       notAsked: S.dump, ideasShown: quickWins().map(w => w.id), name: S.name, email: S.email.trim()
@@ -293,19 +297,19 @@
       let ref;
       if (PREVIEW) {
         await new Promise(r => setTimeout(r, 900));
-        if ($('#simFail').checked) throw new Error('The connection dropped. Try again in a moment.');
+        if ($('#simFail').checked) throw Object.assign(new Error('The connection dropped. Try again in a moment.'), { friendly: true });
         ref = 'PREVIEW-' + Math.random().toString(36).slice(2, 6).toUpperCase();
         window.__intake.lastPayload = payload;
       } else {
         const res = await fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), credentials: 'omit', referrerPolicy: 'no-referrer' });
         const body = await res.json().catch(() => ({}));
-        if (!res.ok || !body.ref) throw new Error(res.status === 429 ? 'Too many tries in a short time. Wait a minute and try again.' : 'Try again in a moment.');
+        if (!res.ok || !body.ref) throw Object.assign(new Error(res.status === 429 ? 'Too many tries in a short time. Wait a few minutes and try again.' : 'Something went wrong on our side. Try again in a moment.'), { friendly: true });
         ref = body.ref;
       }
       S.ref = ref; S.sending = false;
       rerenderKeep('.sendbox .alert');
     } catch (e) {
-      S.sending = false; S.error = e.message || 'Try again in a moment.';
+      S.sending = false; S.error = (e && e.friendly) ? e.message : 'The connection dropped. Try again in a moment.';
       rerenderKeep('.sendbox .alert');
     }
   }
