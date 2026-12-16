@@ -256,8 +256,8 @@
       <h3 class="sub">Optional: set up ChatGPT</h3>
       <p class="help">Get a few more ideas in your own ChatGPT. Amy only sees what you choose to send her.</p>
       <div class="routes">
-        <a class="route" href="chatgpt/#dot"><b>Use my ChatGPT Dot</b><span>If Dots is available in your account</span></a>
-        <a class="route" href="chatgpt/#project"><b>Use regular ChatGPT</b><span>Works in any ChatGPT account</span></a>
+        <a class="route" href="chatgpt/index.html#dot"><b>Use my ChatGPT Dot</b><span>If Dots is available in your account</span></a>
+        <a class="route" href="chatgpt/index.html#project"><b>Use regular ChatGPT</b><span>Works in any ChatGPT account</span></a>
       </div>
       <h3 class="sub">Optional: send an example</h3>
       <p class="help">A blank template or a screenshot with anything identifying covered. Keep the reference in the subject line.</p>
