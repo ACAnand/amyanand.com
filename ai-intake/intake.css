@@ -49,7 +49,7 @@ h1:focus,h2:focus{outline:none}
 .tile input:checked+.tb .silk{opacity:.95;transform:rotate(-10deg)}
 .k-childcare{--kc:var(--plum)}.k-restaurant{--kc:var(--rust)}.k-retail{--kc:#126a6e}.k-pro{--kc:#1d2b63}.k-home{--kc:#1d6b45}.k-other{--kc:#5b6072}
 /* tabs */
-.tabs{display:flex;gap:6px;margin:0 0 26px;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;gap:6px;margin:0 0 26px;border-bottom:1px solid var(--hair);flex-wrap:wrap;row-gap:0}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;padding:12px 12px 13px;min-height:48px;cursor:pointer;font-size:16px;color:var(--grey);position:relative;white-space:nowrap}
 .tab .dot{width:10px;height:10px;border-radius:50%;background:var(--kc)}
@@ -151,3 +151,8 @@ ul.plain li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;hei
 .hk{margin-top:26px;padding-top:14px;border-top:1px solid rgba(22,33,61,.14)}.hk a{color:var(--ink,#16213d);text-underline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
+.k-life{--kc:#7a4a12}
+.also{margin-top:22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey,#55607a)}
+.tiles.wide{grid-template-columns:1fr;margin-top:10px}
+.tiles.wide .tb{display:flex;flex-direction:row;align-items:center;gap:16px;min-height:0;padding-top:16px;padding-bottom:16px}
+.tiles.wide .tb svg{flex:none}
