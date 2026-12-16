@@ -4,7 +4,7 @@
 (() => {
   const CONFIG = {
     endpoint: '',      // private server-side inbox, POST JSON. Empty = preview mode, nothing leaves the page.
-    exampleInbox: ''   // agreed business inbox for redacted examples. Empty = not chosen yet.
+    exampleInbox: 'hello@amyanand.com'   // agreed business inbox for redacted examples. Empty = not chosen yet.
   };
   const PREVIEW = !CONFIG.endpoint;
 
