@@ -105,6 +105,8 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outli
 .today .stamp{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--kc,var(--ink))}
 .today h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6vw,38px);line-height:1.1;margin:8px 0 6px;max-width:20ch}
 .today .silk{position:absolute;top:-26px;right:-22px;width:110px;transform:rotate(14deg);pointer-events:none}
+.today:has(.silk) h3{padding-right:64px}
+@media (max-width:600px){.today .silk{width:72px;top:-18px;right:-16px}.today:has(.silk) h3{padding-right:40px}}
 .for{font-size:14px;color:var(--grey);display:flex;align-items:center;gap:8px}
 .for .dot{width:9px;height:9px;border-radius:50%;background:var(--kc,var(--grey))}
 .ex{margin-top:14px;padding:12px 14px;border-left:3px solid var(--kc,var(--ink));background:color-mix(in srgb,var(--kc,var(--ink)) 6%,var(--card));font-family:var(--serif);font-size:17px;border-radius:0 10px 10px 0}
