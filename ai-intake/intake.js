@@ -1,7 +1,7 @@
 /* What would make next week easier? A short working session.
    Answers live only in this page's memory. Nothing goes to analytics, cookies,
    localStorage or the URL. Answers leave the page only if the owner chooses
-   "Send Amy my answers" and CONFIG.endpoint is set. */
+   "Get my setup plan" and CONFIG.endpoint is set. */
 (() => {
   const CONFIG = {
     endpoint: document.querySelector('meta[name="intake-endpoint"]')?.content || '',  // submit Worker URL. Empty = preview mode.
@@ -275,7 +275,7 @@
       <p class="help">Before you paste anything, take out names, account numbers and anything private.</p>
       ${card}
       ${more ? `<div class="more"><h3>More ideas for this week</h3><div style="margin-top:8px">${more}</div></div>` : ''}
-      ${answered('life') ? `<p class="help hk">Handing a whole area of home life to your partner? Amy built <a href="https://myhousekind.com/" target="_blank" rel="noopener">Housekind</a> for that.</p>` : ''}
+      ${answered('life') ? `<p class="help hk">Handing a whole area of home life to your partner? Try <a href="https://myhousekind.com/" target="_blank" rel="noopener">Housekind</a>.</p>` : ''}
       <h3 class="sub">Get a few more in your own ChatGPT</h3>
       <div class="routes">
         <a class="route" href="chatgpt/index.html#dot"><b>Use my ChatGPT Dot</b><span>If Dots is available in your account</span></a>
@@ -289,21 +289,21 @@
   function sendBox() {
     if (S.ref) {
       const subj = encodeURIComponent('Redacted example · ' + S.ref);
-      return `<h3 class="sub" id="sendH" style="margin-top:0">Amy has your answers</h3>
-        <div class="alert ok" role="status" tabindex="-1">Your reference is <span class="ref">${esc(S.ref)}</span>. Amy will reply by email.</div>
+      return `<h3 class="sub" id="sendH" style="margin-top:0">Answers received</h3>
+        <div class="alert ok" role="status" tabindex="-1">Your reference is <span class="ref">${esc(S.ref)}</span>. Your setup plan will arrive by email.</div>
         <p class="help" style="margin-top:14px">Optional: email a blank template or a screenshot with anything identifying covered. Keep the reference in the subject line.</p>
         <ul class="plain"><li>No records about children or families</li><li>No staff names, timecards or pay details</li><li>No health, bank or card information, logins or customer lists</li></ul>
-        <div class="row"><a class="btn sec" href="mailto:${esc(CONFIG.exampleInbox)}?subject=${subj}">Email Amy a redacted example</a></div>`;
+        <div class="row"><a class="btn sec" href="mailto:${esc(CONFIG.exampleInbox)}?subject=${subj}">Email a redacted example</a></div>`;
     }
-    if (!S.sendOpen) return `<h3 class="sub" id="sendH" style="margin-top:0">Want Amy’s take?</h3>
-      <p class="help">Optional. Amy reads every answer herself and replies by email with what she’d adjust.</p>
-      <div class="row"><button type="button" class="btn sec" data-go="open">Send Amy my answers</button></div>`;
+    if (!S.sendOpen) return `<h3 class="sub" id="sendH" style="margin-top:0">Want a setup plan for your assistant?</h3>
+      <p class="help">Optional. Send your answers to get a scoped plan by email: what to connect, what to automate and what to streamline.</p>
+      <div class="row"><button type="button" class="btn sec" data-go="open">Get my setup plan</button></div>`;
     const row = (k, v) => v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : '';
     const biz = sel().map(k => {
       const b = S.br[k], B = BRANCHES[k];
       return `<p class="sh"><span>${esc(label(k))}</span><button type="button" class="edit" data-tabgo="${k}">Edit</button></p><dl>${answered(k) ? row(B.qs[0].label, list(b.a0, b.a0Other)) + row(B.qs[1].label, list(b.a1, b.a1Other)) + row('Detail', b.det) : '<dd class="help">Skipped</dd>'}</dl>`;
     }).join('');
-    return `<h3 class="sub" id="sendH" style="margin-top:0">Send Amy my answers</h3>
+    return `<h3 class="sub" id="sendH" style="margin-top:0">Get your setup plan</h3>
       <details class="summary" open><summary>What you’ll send</summary>
         ${biz}
         <p class="sh"><span>Across your businesses</span><button type="button" class="edit" data-jump="help">Edit</button></p><dl>${multi() ? row('Wants in one place', list(S.combo, S.comboOther)) : ''}${row('Where else help would land', list(S.help, S.helpOther))}${row('Already using', list(S.tools, S.toolsOther))}${!S.help.length && !S.tools.length && !(multi() && S.combo.length) ? '<dd class="help">Nothing picked</dd>' : ''}</dl>
@@ -311,16 +311,16 @@
       </details>
       <div class="field"><label class="lab" for="email">Work email</label>
       <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="200" data-text="email" data-src="" value="${esc(S.email)}" aria-describedby="emailHelp" required>
-      <p class="help" id="emailHelp">Used only to reply to you.</p></div>
+      <p class="help" id="emailHelp">Used only to send your plan.</p></div>
       <div class="hp" aria-hidden="true"><label for="hpWebsite">Website</label><input type="text" id="hpWebsite" tabindex="-1" autocomplete="off"></div>
       <div class="field"><label class="lab" for="name">Your name <span class="opt">(optional)</span></label>
       <input type="text" id="name" autocomplete="name" maxlength="120" data-text="name" data-src="" value="${esc(S.name)}"></div>
       <div class="priv">
-        <p><b>Who sees this:</b> only Amy, in a private inbox that needs her sign-in. Your answers are not used for analytics or shared with anyone else.</p>
-        <p><b>How long:</b> kept for 90 days from when you send them, then deleted automatically. Amy can delete them sooner, and will if you ask.</p>
+        <p><b>Who sees this:</b> only Amy Anand, in a private inbox that requires sign-in. Your answers are not used for analytics or shared with anyone else.</p>
+        <p><b>How long:</b> kept for 90 days from when you send them, then deleted automatically. They can be deleted sooner on request.</p>
       </div>
       ${S.error ? `<div class="alert err" role="alert" tabindex="-1"><b>That didn’t send.</b> Your answers are still here. ${esc(S.error)}<div class="row" style="margin-top:8px"><button type="button" class="edit" data-go="copyall">Copy my answers</button></div></div>` : ''}
-      <div class="nav" style="margin-top:20px"><button type="button" class="ghost" data-go="close">Not now</button><button type="button" class="btn wide" data-go="send"${S.sending ? ' aria-disabled="true"' : ''}>${S.sending ? 'Sending…' : S.error ? 'Try again' : 'Send to Amy'}</button></div>
+      <div class="nav" style="margin-top:20px"><button type="button" class="ghost" data-go="close">Not now</button><button type="button" class="btn wide" data-go="send"${S.sending ? ' aria-disabled="true"' : ''}>${S.sending ? 'Sending…' : S.error ? 'Try again' : 'Send'}</button></div>
       <p class="need" id="need" role="alert"></p>`;
   }
 
@@ -352,7 +352,7 @@
 
   async function send() {
     if (S.sending) return;
-    if (!emailOk()) { need('Add a work email so Amy can reply.'); $('#email')?.focus(); return; }
+    if (!emailOk()) { need('Add a work email for your plan.'); $('#email')?.focus(); return; }
     const hp = $('#hpWebsite')?.value || '';
     S.sending = true; S.error = ''; rerenderKeep();
     // One id per set of answers, so a retry after a dropped connection never creates a duplicate.
