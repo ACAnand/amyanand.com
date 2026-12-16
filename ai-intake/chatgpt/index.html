@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get a few quick wins in ChatGPT · Amy Anand</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../../img/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../intake.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the steps</a>
+<header class="bar"><a class="wm" href="../../">Amy Anand</a><a class="bar-r" href="../">Back to the intake</a></header>
+<main id="main" tabindex="-1">
+  <p class="k">Optional</p>
+  <h1>Get a few quick wins in ChatGPT</h1>
+  <p class="lede">Ask your own ChatGPT for three small things to try this week. You don’t need to sign in here, and Amy only sees what you choose to send her.</p>
+
+  <div class="tabs2" role="tablist" aria-label="Choose a route">
+    <button role="tab" id="t-dot" aria-controls="p-dot" aria-selected="true">Use my ChatGPT Dot</button>
+    <button role="tab" id="t-project" aria-controls="p-project" aria-selected="false" tabindex="-1">Use regular ChatGPT</button>
+  </div>
+
+  <section role="tabpanel" id="p-dot" aria-labelledby="t-dot">
+    <ol class="steps">
+      <li>Sign in to your own ChatGPT account or work workspace.</li>
+      <li>Open <a href="https://chatgpt.com/dots" target="_blank" rel="noopener noreferrer">chatgpt.com/dots</a> on a computer, or look for Dots in the ChatGPT phone app.</li>
+      <li>Follow OpenAI’s <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener noreferrer">getting started guide</a>.</li>
+      <li>Paste the starter prompt below and answer its questions. Use made-up or cleaned-up examples.</li>
+    </ol>
+    <p class="priv">Dots isn’t available on every account. Please don’t buy or change a plan for this. If you don’t see Dots, use regular ChatGPT instead.</p>
+  </section>
+
+  <section role="tabpanel" id="p-project" aria-labelledby="t-project" hidden>
+    <ol class="steps">
+      <li>Sign in to your own ChatGPT account.</li>
+      <li>Start a new chat, or a private <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">Project</a> if you want to keep it together.</li>
+      <li>Paste the starter prompt below and answer its questions. Use made-up or cleaned-up examples.</li>
+    </ol>
+  </section>
+
+  <h2 style="margin-top:34px">Starter prompt</h2>
+  <p class="help">Fill in the parts in brackets, then paste it in.</p>
+  <pre class="prompt" id="prompt">I run [my businesses]. Ask me up to three short questions about what takes up my time, tools I already use, and what’s working. Suggest three small things I could try this week across my businesses, including one I can try today with no integrations. For each, give me the exact prompt or tool setting, what inputs I can safely share, and what I should check. Use fictional or non-sensitive inputs. Don’t connect accounts, send anything, or change business records.</pre>
+  <div class="nav" style="justify-content:flex-start"><button type="button" class="btn" id="copy">Copy the prompt</button><span id="copied" role="status" class="help"></span></div>
+
+  <h2 style="margin-top:34px">Before you start</h2>
+  <ul class="plain">
+    <li>Start with no connected apps. Connect something later only if an idea really needs it, and set approval preferences first.</li>
+    <li>Use made-up or cleaned-up examples. No records about children, families, staff or customers, pay details, or logins.</li>
+    <li>There is no shared login. Amy sees only the summary you decide to send her.</li>
+  </ul>
+</main>
+<footer class="foot">Independent work. Views are my own, not Microsoft’s. © 2026 Amy Anand.</footer>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const show = id => tabs.forEach(t => {
+    const on = t.id === 't-' + id;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.id.slice(2)));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(n.id.slice(2)); n.focus();
+    });
+  });
+  if (location.hash === '#project') show('project');
+  document.getElementById('copy').addEventListener('click', async () => {
+    const s = document.getElementById('copied');
+    try { await navigator.clipboard.writeText(document.getElementById('prompt').textContent); s.textContent = 'Copied.'; }
+    catch { s.textContent = 'Couldn’t copy. Select the text and copy it instead.'; }
+  });
+})();
+</script>
+</body>
+</html>
